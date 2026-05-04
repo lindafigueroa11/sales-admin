@@ -1,0 +1,540 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "nombre": "Hamburguesa clasica",
+      "categoria": "Comida",
+      "precio": 120,
+      "disponible": true
+    },
+    {
+      "id": "2",
+      "nombre": "Papas fritas",
+      "categoria": "Acompanamiento",
+      "precio": 85,
+      "disponible": true
+    },
+    {
+      "id": "3",
+      "nombre": "Refresco",
+      "categoria": "Bebida",
+      "precio": 45,
+      "disponible": true
+    },
+    {
+      "id": "4",
+      "nombre": "Ensalada Cesar",
+      "categoria": "Comida",
+      "precio": 78,
+      "disponible": true
+    },
+    {
+      "id": "0b79",
+      "nombre": "sazonador knnor pollo",
+      "categoria": "alimentos",
+      "precio": 27,
+      "disponible": true
+    },
+    {
+      "id": "8137",
+      "nombre": "Muffin de cereza",
+      "categoria": "Comida",
+      "precio": 45,
+      "disponible": true
+    }
+  ],
+  "sales": [
+    {
+      "id": "1",
+      "fecha": "2026-05-03T08:30:00.000Z",
+      "metodoPago": "efectivo",
+      "total": 14,
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 1,
+          "precioUnitario": 8.5,
+          "subtotal": 8.5
+        },
+        {
+          "productId": "2",
+          "nombre": "Papas fritas",
+          "cantidad": 1,
+          "precioUnitario": 3,
+          "subtotal": 3
+        },
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 1,
+          "precioUnitario": 2.5,
+          "subtotal": 2.5
+        }
+      ]
+    },
+    {
+      "id": "e144",
+      "fecha": "2026-05-03T12:29:37.273Z",
+      "metodoPago": "tarjeta",
+      "total": 56.5,
+      "items": [
+        {
+          "productId": "0b79",
+          "nombre": "sazonador knnor pollo",
+          "cantidad": 1,
+          "precioUnitario": 27,
+          "subtotal": 27
+        },
+        {
+          "productId": "4",
+          "nombre": "Ensalada Cesar",
+          "cantidad": 1,
+          "precioUnitario": 7,
+          "subtotal": 7
+        },
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 2,
+          "precioUnitario": 8.5,
+          "subtotal": 17
+        },
+        {
+          "productId": "2",
+          "nombre": "Papas fritas",
+          "cantidad": 1,
+          "precioUnitario": 3,
+          "subtotal": 3
+        },
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 1,
+          "precioUnitario": 2.5,
+          "subtotal": 2.5
+        }
+      ]
+    },
+    {
+      "id": "e94e",
+      "fecha": "2026-05-03T12:37:25.193Z",
+      "metodoPago": "efectivo",
+      "total": 561,
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 66,
+          "precioUnitario": 8.5,
+          "subtotal": 561
+        }
+      ]
+    },
+    {
+      "id": "7027",
+      "fecha": "2026-05-03T12:37:48.975Z",
+      "metodoPago": "efectivo",
+      "total": 263.5,
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 31,
+          "precioUnitario": 8.5,
+          "subtotal": 263.5
+        }
+      ]
+    },
+    {
+      "id": "ddd6",
+      "fecha": "2026-05-03T12:57:21.006Z",
+      "metodoPago": "efectivo",
+      "total": 8.5,
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 1,
+          "precioUnitario": 8.5,
+          "subtotal": 8.5
+        }
+      ]
+    },
+    {
+      "id": "880b",
+      "fecha": "2026-05-03T12:57:28.001Z",
+      "metodoPago": "efectivo",
+      "total": 34,
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 4,
+          "precioUnitario": 8.5,
+          "subtotal": 34
+        }
+      ]
+    },
+    {
+      "id": "2af1",
+      "fecha": "2026-05-03T12:57:34.756Z",
+      "metodoPago": "efectivo",
+      "total": 17.5,
+      "items": [
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 7,
+          "precioUnitario": 2.5,
+          "subtotal": 17.5
+        }
+      ]
+    },
+    {
+      "id": "6d90",
+      "fecha": "2026-05-03T12:57:39.921Z",
+      "metodoPago": "efectivo",
+      "total": 15,
+      "items": [
+        {
+          "productId": "2",
+          "nombre": "Papas fritas",
+          "cantidad": 5,
+          "precioUnitario": 3,
+          "subtotal": 15
+        }
+      ]
+    },
+    {
+      "id": "31cf",
+      "fecha": "2026-05-03T12:57:59.320Z",
+      "metodoPago": "efectivo",
+      "total": 112,
+      "items": [
+        {
+          "productId": "4",
+          "nombre": "Ensalada Cesar",
+          "cantidad": 16,
+          "precioUnitario": 7,
+          "subtotal": 112
+        }
+      ]
+    },
+    {
+      "id": "b6e5",
+      "fecha": "2026-05-03T13:21:42.246Z",
+      "metodoPago": "efectivo",
+      "total": 14,
+      "items": [
+        {
+          "productId": "4",
+          "nombre": "Ensalada Cesar",
+          "cantidad": 2,
+          "precioUnitario": 7,
+          "subtotal": 14
+        }
+      ]
+    },
+    {
+      "id": "bb7a",
+      "fecha": "2026-05-03T13:21:51.649Z",
+      "metodoPago": "efectivo",
+      "total": 5,
+      "items": [
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 2,
+          "precioUnitario": 2.5,
+          "subtotal": 5
+        }
+      ]
+    },
+    {
+      "id": "40d2",
+      "fecha": "2026-05-03T13:21:57.378Z",
+      "metodoPago": "transferencia",
+      "total": 3,
+      "items": [
+        {
+          "productId": "2",
+          "nombre": "Papas fritas",
+          "cantidad": 1,
+          "precioUnitario": 3,
+          "subtotal": 3
+        }
+      ]
+    },
+    {
+      "id": "FhXa4Ls0V3",
+      "fecha": "2026-05-03T13:35:01.347Z",
+      "metodoPago": "efectivo",
+      "total": 3,
+      "items": [
+        {
+          "productId": "2",
+          "nombre": "Papas fritas",
+          "cantidad": 1,
+          "precioUnitario": 3,
+          "subtotal": 3
+        }
+      ]
+    },
+    {
+      "id": "wMxAoFrS0H",
+      "fecha": "2026-05-03T13:35:12.097Z",
+      "metodoPago": "tarjeta",
+      "total": 7.5,
+      "items": [
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 3,
+          "precioUnitario": 2.5,
+          "subtotal": 7.5
+        }
+      ]
+    },
+    {
+      "id": "vxGjrislFF",
+      "fecha": "2026-05-03T13:35:24.731Z",
+      "metodoPago": "tarjeta",
+      "total": 16.5,
+      "items": [
+        {
+          "productId": "4",
+          "nombre": "Ensalada Cesar",
+          "cantidad": 2,
+          "precioUnitario": 7,
+          "subtotal": 14
+        },
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 1,
+          "precioUnitario": 2.5,
+          "subtotal": 2.5
+        }
+      ]
+    },
+    {
+      "id": "EIVe4rPISr",
+      "fecha": "2026-05-03T13:38:24.815Z",
+      "metodoPago": "efectivo",
+      "total": 630,
+      "items": [
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 6,
+          "precioUnitario": 45,
+          "subtotal": 270
+        },
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 3,
+          "precioUnitario": 120,
+          "subtotal": 360
+        }
+      ]
+    },
+    {
+      "id": "ziz924rKJT",
+      "fecha": "2026-05-03T13:40:14.897Z",
+      "metodoPago": "efectivo",
+      "total": 345,
+      "items": [
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 2,
+          "precioUnitario": 45,
+          "subtotal": 90
+        },
+        {
+          "productId": "2",
+          "nombre": "Papas fritas",
+          "cantidad": 3,
+          "precioUnitario": 85,
+          "subtotal": 255
+        }
+      ]
+    },
+    {
+      "id": "1nxVNCVNnK",
+      "fecha": "2026-05-03T13:43:11.834Z",
+      "metodoPago": "efectivo",
+      "total": 240,
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 2,
+          "precioUnitario": 120,
+          "subtotal": 240
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "1",
+      "mesa": "Mesa 2",
+      "estado": "entregado",
+      "total": 12,
+      "creadoEn": "2026-05-03T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "mesa": "Mesa 4",
+      "estado": "entregado",
+      "total": 18.5,
+      "creadoEn": "2026-05-03T09:10:00.000Z"
+    },
+    {
+      "id": "566a",
+      "mesa": "1",
+      "total": 45,
+      "estado": "entregado",
+      "creadoEn": "2026-05-03T12:47:56.625Z"
+    },
+    {
+      "id": "bcfe",
+      "mesa": "5",
+      "total": 20,
+      "estado": "entregado",
+      "creadoEn": "2026-05-03T12:48:10.112Z"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "1",
+      "productId": "1",
+      "nombre": "Hamburguesa clasica",
+      "stockActual": 48,
+      "stockMinimo": 15
+    },
+    {
+      "id": "2",
+      "productId": "2",
+      "nombre": "Papas fritas",
+      "stockActual": 96,
+      "stockMinimo": 25
+    },
+    {
+      "id": "3",
+      "productId": "3",
+      "nombre": "Refresco",
+      "stockActual": 83,
+      "stockMinimo": 30
+    },
+    {
+      "id": "4",
+      "productId": "4",
+      "nombre": "Ensalada Cesar",
+      "stockActual": 40,
+      "stockMinimo": 8
+    }
+  ],
+  "customers": [
+    {
+      "id": "1",
+      "nombre": "Ana Lopez",
+      "telefono": "555-0101",
+      "email": "ana@correo.com"
+    },
+    {
+      "id": "2",
+      "nombre": "Luis Perez",
+      "telefono": "555-0102",
+      "email": "luis@correo.com"
+    },
+    {
+      "id": "85ca",
+      "nombre": "Linda ",
+      "telefono": "6624311417",
+      "email": "lindanicole028@gmail.com"
+    },
+    {
+      "id": "c274",
+      "nombre": "Pedro Maldonado",
+      "telefono": "555-0105",
+      "email": "pedrojacinto@gmail.com"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-admin",
+      "nombre": "Administrador",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin",
+      "activo": true,
+      "permisos": [
+        "dashboard",
+        "pos",
+        "pedidos",
+        "productos",
+        "inventario",
+        "clientes",
+        "reportes",
+        "configuracion",
+        "adminUsuarios"
+      ]
+    },
+    {
+      "id": "u-cajero",
+      "nombre": "Usuario Cajero",
+      "username": "cajero",
+      "password": "cajero123",
+      "role": "cajero",
+      "activo": true,
+      "permisos": [
+        "dashboard",
+        "pos",
+        "pedidos",
+        "clientes",
+        "productos"
+      ]
+    }
+  ],
+  "posPoints": [
+    {
+      "id": "pv-01",
+      "nombre": "Caja principal",
+      "activo": true,
+      "inicioActivo": "2026-05-03T08:00:00.000Z",
+      "totalGenerado": 0
+    },
+    {
+      "id": "pv-02",
+      "nombre": "Caja terraza",
+      "activo": false,
+      "inicioActivo": "2026-05-03T09:00:00.000Z",
+      "totalGenerado": 0,
+      "cerradoEn": "2026-05-03T14:00:12.804Z"
+    }
+  ],
+  "settings": {
+    "item": {
+      "id": 1,
+      "nombreLocal": "Restaurante Central",
+      "impuesto": 16,
+      "metodosPagoHabilitados": [
+        "efectivo",
+        "tarjeta",
+        "transferencia"
+      ]
+    },
+    "id": 1,
+    "nombreLocal": "Restaurante Central Mostoles",
+    "impuesto": 5,
+    "metodosPagoHabilitados": [
+      "efectivo",
+      "tarjeta",
+      "transferencia"
+    ]
+  }
+}
