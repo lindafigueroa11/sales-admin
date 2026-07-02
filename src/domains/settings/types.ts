@@ -3,4 +3,6 @@ export interface Settings {
   nombreLocal: string
   impuesto: number
   metodosPagoHabilitados: string[]
+  moneda?: string
+  zonaHoraria?: string
 }

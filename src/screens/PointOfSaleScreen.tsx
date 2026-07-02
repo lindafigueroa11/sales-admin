@@ -18,7 +18,7 @@ export function PointOfSaleScreen() {
   const [inventoryByProductId, setInventoryByProductId] = useState<
     Record<string, InventoryItem>
   >({})
-  const [quantityByProductId, setQuantityByProductId] = useState<Record<number, number>>(
+  const [quantityByProductId, setQuantityByProductId] = useState<Record<string, number>>(
     {},
   )
   const [metodoPago, setMetodoPago] = useState<'efectivo' | 'tarjeta' | 'transferencia'>(
@@ -28,7 +28,7 @@ export function PointOfSaleScreen() {
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
-  const getProductKey = (productId: number) => String(productId)
+  const getProductKey = (productId: string | number) => String(productId)
 
   const loadProducts = async () => {
     try {
@@ -131,7 +131,7 @@ export function PointOfSaleScreen() {
   }
 
   const adjustSelectedQuantity = (
-    productId: number,
+    productId: string,
     delta: number,
     maxAvailable: number,
   ) => {
@@ -321,8 +321,11 @@ export function PointOfSaleScreen() {
 
   return (
     <section className="pos-page">
-      <h1>Punto de venta</h1>
-      {loading && <p>Cargando productos...</p>}
+      <header className="page-header">
+        <h1>Punto de venta</h1>
+        <p className="muted">Selecciona productos, arma el ticket y confirma el cobro.</p>
+      </header>
+      {loading && <p className="card loading-inline">Cargando productos...</p>}
       {error && <p className="error">{error}</p>}
       {message && <p className="success">{message}</p>}
 
@@ -440,9 +443,9 @@ export function PointOfSaleScreen() {
         </article>
 
         {cart.length > 0 && (
-          <article className="card">
+          <article className="card ticket-card">
             <h3>Ticket actual</h3>
-            <ul>
+            <ul className="list-clean">
               {cart.map((item) => (
                 <li key={item.productId}>
                   {item.nombre}{' '}
@@ -486,7 +489,7 @@ export function PointOfSaleScreen() {
         <div className="pos-checkout-overlay">
           <article className="card pos-checkout-card">
             <div className="pos-overlay-header">
-              <h3>2. Cobro</h3>
+              <h3>Cobro</h3>
               <button
                 type="button"
                 className="close-overlay-button"
@@ -498,7 +501,7 @@ export function PointOfSaleScreen() {
             </div>
           {cart.length === 0 && <p>No hay productos en el ticket. Regresa al paso 1.</p>}
           {cart.length > 0 && (
-            <ul>
+            <ul className="list-clean">
               {cart.map((item) => (
                 <li key={item.productId}>
                   {item.nombre} x{item.cantidad} - ${item.subtotal.toFixed(2)}

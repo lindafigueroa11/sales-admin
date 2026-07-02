@@ -2,71 +2,70 @@
 
 import {
   useCallback,
+  useEffect,
   useMemo,
   useState,
   type PropsWithChildren,
 } from 'react'
-import type { AppUser, AuthUser } from '../types'
+import type { AuthUser } from '../types'
 import {
   AuthContext,
   type AuthContextValue,
   type LoginPayload,
 } from './context'
-import { usersService } from '@/domains/users/services/usersService'
 import { sanitizeString } from '@/shared/security/sanitize'
 
-const LOCAL_STORAGE_KEY = 'sales-admin-user'
-
-function getInitialUser(): AuthUser | null {
-  if (typeof window === 'undefined') {
-    return null
-  }
-
-  const raw = localStorage.getItem(LOCAL_STORAGE_KEY)
-  if (!raw) return null
-  try {
-    return JSON.parse(raw) as AuthUser
-  } catch {
-    localStorage.removeItem(LOCAL_STORAGE_KEY)
-    return null
-  }
+async function readCurrentUser(): Promise<AuthUser | null> {
+  const response = await fetch('/api/auth/me', { credentials: 'include' })
+  if (!response.ok) return null
+  const payload = (await response.json()) as { user: AuthUser | null }
+  return payload.user
 }
 
 export function AuthProvider({ children }: PropsWithChildren) {
-  const [user, setUser] = useState<AuthUser | null>(getInitialUser)
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+    readCurrentUser()
+      .then((nextUser) => {
+        if (mounted) setUser(nextUser)
+      })
+      .finally(() => {
+        if (mounted) setIsLoading(false)
+      })
+    return () => {
+      mounted = false
+    }
+  }, [])
 
   const login = async ({ username, password }: LoginPayload) => {
     const sanitizedUsername = sanitizeString(username)
     const sanitizedPassword = sanitizeString(password, { trim: false })
 
     try {
-      const users = await usersService.list()
-      const match = users.find(
-        (item: AppUser) =>
-          item.username === sanitizedUsername &&
-          item.password === sanitizedPassword &&
-          item.activo,
-      )
-      if (!match) return false
-
-      const nextUser: AuthUser = {
-        id: match.id,
-        nombre: match.nombre,
-        username: match.username,
-        role: match.role,
-        permisos: match.permisos,
-      }
-      setUser(nextUser)
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(nextUser))
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: sanitizedUsername, password: sanitizedPassword }),
+      })
+      if (!response.ok) return false
+      const payload = (await response.json()) as { user: AuthUser }
+      setUser(payload.user)
       return true
     } catch {
       return false
     }
   }
 
-  const logout = () => {
+  const logout = async () => {
     setUser(null)
-    localStorage.removeItem(LOCAL_STORAGE_KEY)
+    await fetch('/api/auth/logout', {
+      method: 'POST',
+      credentials: 'include',
+    }).catch(() => undefined)
   }
 
   const canAccess = useCallback(
@@ -82,11 +81,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
     () => ({
       user,
       isAuthenticated: !!user,
+      isLoading,
       login,
       logout,
       canAccess,
     }),
-    [canAccess, user],
+    [canAccess, isLoading, user],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

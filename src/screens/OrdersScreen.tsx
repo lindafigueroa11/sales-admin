@@ -147,7 +147,10 @@ export function OrdersScreen() {
 
   return (
     <section>
-      <h1>Pedidos</h1>
+      <header className="page-header">
+        <h1>Pedidos</h1>
+        <p className="muted">Supervisa estados y ajusta pedidos activos en segundos.</p>
+      </header>
       <form className="form card" onSubmit={createOrder}>
         <h3>Nuevo pedido</h3>
         <label>
@@ -202,7 +205,7 @@ export function OrdersScreen() {
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
-      {loading && <p>Cargando pedidos...</p>}
+      {loading && <p className="card loading-inline">Cargando pedidos...</p>}
       {error && <p className="error">{error}</p>}
       {success && <p className="success">{success}</p>}
       {!loading && (

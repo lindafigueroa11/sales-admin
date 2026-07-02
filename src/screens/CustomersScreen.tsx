@@ -12,7 +12,7 @@ const emptyForm = {
 export function CustomersScreen() {
   const [customers, setCustomers] = useState<Customer[]>([])
   const [form, setForm] = useState(emptyForm)
-  const [editingId, setEditingId] = useState<number | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
   const [error, setError] = useState('')
 
   const loadCustomers = async () => {
@@ -61,7 +61,7 @@ export function CustomersScreen() {
     }
   }
 
-  const onDelete = async (id: number) => {
+  const onDelete = async (id: string) => {
     try {
       await customersService.remove(id)
       await loadCustomers()

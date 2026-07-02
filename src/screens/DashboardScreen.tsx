@@ -289,13 +289,13 @@ export function DashboardScreen() {
 
   return (
     <section className="dashboard-page">
-      <header className="dashboard-header">
+      <header className="page-header dashboard-header">
         <h1>Dashboard</h1>
         <p className="muted">
           Vista general de ventas, operacion e inventario en tiempo real.
         </p>
       </header>
-      {loading && <p>Cargando...</p>}
+      {loading && <p className="card loading-inline">Cargando indicadores...</p>}
       {error && <p className="error">{error}</p>}
 
       {!loading && !error && (

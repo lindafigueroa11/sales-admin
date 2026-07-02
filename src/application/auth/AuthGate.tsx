@@ -11,11 +11,13 @@ interface AuthGateProps {
 }
 
 export function AuthGate({ children }: AuthGateProps) {
-  const { isAuthenticated, canAccess } = useAuth()
+  const { isAuthenticated, isLoading, canAccess } = useAuth()
   const pathname = usePathname()
   const router = useRouter()
 
   useEffect(() => {
+    if (isLoading) return
+
     if (!isAuthenticated) {
       const redirect = pathname ? `?redirect=${encodeURIComponent(pathname)}` : ''
       router.replace(`/login${redirect}`)
@@ -26,15 +28,29 @@ export function AuthGate({ children }: AuthGateProps) {
     if (requiredPermission && !canAccess(requiredPermission)) {
       router.replace(getFirstAllowedPath(canAccess))
     }
-  }, [canAccess, isAuthenticated, pathname, router])
+  }, [canAccess, isAuthenticated, isLoading, pathname, router])
 
-  if (!isAuthenticated) {
-    return <p>Cargando...</p>
+  if (isLoading || !isAuthenticated) {
+    return (
+      <div className="auth-loading-screen">
+        <div className="auth-loading-card">
+          <div className="auth-loading-spinner" />
+          <p>Validando sesion...</p>
+        </div>
+      </div>
+    )
   }
 
   const requiredPermission = getPermissionForPath(pathname)
   if (requiredPermission && !canAccess(requiredPermission)) {
-    return <p>Cargando...</p>
+    return (
+      <div className="auth-loading-screen">
+        <div className="auth-loading-card">
+          <div className="auth-loading-spinner" />
+          <p>Cargando modulo permitido...</p>
+        </div>
+      </div>
+    )
   }
 
   return <>{children}</>

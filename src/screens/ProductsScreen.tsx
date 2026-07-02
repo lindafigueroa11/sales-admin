@@ -13,7 +13,7 @@ const emptyForm = {
 export function ProductsScreen() {
   const [products, setProducts] = useState<Product[]>([])
   const [form, setForm] = useState(emptyForm)
-  const [editingId, setEditingId] = useState<number | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
   const [draft, setDraft] = useState<Omit<Product, 'id'> | null>(null)
   const [query, setQuery] = useState('')
   const [error, setError] = useState('')
@@ -92,7 +92,7 @@ export function ProductsScreen() {
     setDraft(null)
   }
 
-  const saveEdit = async (id: number) => {
+  const saveEdit = async (id: string) => {
     if (!draft) return
     if (!draft.nombre.trim() || !draft.categoria.trim()) {
       setError('Nombre y categoria son obligatorios')
@@ -118,7 +118,7 @@ export function ProductsScreen() {
     }
   }
 
-  const onDelete = async (id: number) => {
+  const onDelete = async (id: string) => {
     try {
       await productsService.remove(id)
       if (editingId === id) {
@@ -140,7 +140,10 @@ export function ProductsScreen() {
 
   return (
     <section>
-      <h1>Productos</h1>
+      <header className="page-header">
+        <h1>Productos</h1>
+        <p className="muted">Administra catalogo, precios y disponibilidad.</p>
+      </header>
       {error && <p className="error">{error}</p>}
       {success && <p className="success">{success}</p>}
       <form className="form card" onSubmit={onSubmit}>

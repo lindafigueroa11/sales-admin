@@ -376,6 +376,23 @@
           "subtotal": 240
         }
       ]
+    },
+    {
+      "id": "czz09L6oW2",
+      "fecha": "2026-05-05T08:58:57.421Z",
+      "puntoVentaId": "pv-01",
+      "puntoVentaNombre": "Caja principal",
+      "metodoPago": "tarjeta",
+      "total": 120,
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 1,
+          "precioUnitario": 120,
+          "subtotal": 120
+        }
+      ]
     }
   ],
   "orders": [
@@ -506,7 +523,7 @@
       "nombre": "Caja principal",
       "activo": true,
       "inicioActivo": "2026-05-03T08:00:00.000Z",
-      "totalGenerado": 0
+      "totalGenerado": 120
     },
     {
       "id": "pv-02",
@@ -536,5 +553,41 @@
       "tarjeta",
       "transferencia"
     ]
-  }
+  },
+  "purchaseOrders": [
+    {
+      "id": "po-1782957396556",
+      "folio": "OC-20260701-96556",
+      "fecha": "2026-07-02T01:56:36.556Z",
+      "estado": "pendiente",
+      "origen": "reabastecimiento-inteligente",
+      "notas": "Orden generada automaticamente con base en ventas recientes, stock minimo y cobertura objetivo.",
+      "items": [
+        {
+          "productId": "1",
+          "nombre": "Hamburguesa clasica",
+          "cantidad": 356,
+          "stockActual": 48,
+          "stockMinimo": 15,
+          "ventaSemanalPromedio": 194.3
+        },
+        {
+          "productId": "4",
+          "nombre": "Ensalada Cesar",
+          "cantidad": 42,
+          "stockActual": 40,
+          "stockMinimo": 8,
+          "ventaSemanalPromedio": 36.8
+        },
+        {
+          "productId": "3",
+          "nombre": "Refresco",
+          "cantidad": 28,
+          "stockActual": 83,
+          "stockMinimo": 30,
+          "ventaSemanalPromedio": 40.3
+        }
+      ]
+    }
+  ]
 }

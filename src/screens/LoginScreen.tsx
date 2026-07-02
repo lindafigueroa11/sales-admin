@@ -19,9 +19,9 @@ export function LoginScreen() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      router.replace('/dashboard')
+      router.replace(redirectPath)
     }
-  }, [isAuthenticated, router])
+  }, [isAuthenticated, redirectPath, router])
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -40,13 +40,16 @@ export function LoginScreen() {
 
   return (
     <main className="login-page">
-      <section className="card login-card">
-        <h1>Ingreso al sistema</h1>
+      <section className="login-hero">
+        <p className="login-kicker">SalesAdmin Pro</p>
+        <h1>Un control comercial claro y profesional</h1>
         <p className="hint">
-          Usuario admin inicial: <code>admin / admin123</code>
-          <br />
-          Usuario cajero inicial: <code>cajero / cajero123</code>
+          Gestiona ventas, pedidos y productos desde una sola interfaz moderna.
         </p>
+      </section>
+      <section className="card login-card">
+        <h2>Ingresar</h2>
+        <p className="hint">Accede con tu usuario autorizado.</p>
         {error && <p className="error">{error}</p>}
         <form className="form" onSubmit={onSubmit}>
           <label>
@@ -71,7 +74,7 @@ export function LoginScreen() {
             />
           </label>
           <button className="button" type="submit">
-            Entrar
+            Entrar al panel
           </button>
         </form>
       </section>

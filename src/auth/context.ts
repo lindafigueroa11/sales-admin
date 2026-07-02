@@ -11,8 +11,9 @@ export interface LoginPayload {
 export interface AuthContextValue {
   user: AuthUser | null
   isAuthenticated: boolean
+  isLoading: boolean
   login: (payload: LoginPayload) => Promise<boolean>
-  logout: () => void
+  logout: () => Promise<void>
   canAccess: (permission: AppPermission) => boolean
 }
 

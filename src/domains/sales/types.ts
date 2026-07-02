@@ -8,10 +8,16 @@ export interface SaleItem {
 
 export interface Sale {
   id?: string
+  folio?: string
   fecha: string
   puntoVentaId?: string
   puntoVentaNombre?: string
+  cajeroNombre?: string
+  clienteNombre?: string
+  estado?: 'completed' | 'cancelled' | 'refunded'
   metodoPago: 'efectivo' | 'tarjeta' | 'transferencia'
+  subtotal?: number
+  impuestos?: number
   total: number
   items: SaleItem[]
 }

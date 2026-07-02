@@ -1,9 +1,6 @@
 import { sanitizePayload } from '@/shared/security/sanitize'
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ??
-  process.env.VITE_API_URL ??
-  'http://localhost:3001'
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '/api'
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
@@ -14,7 +11,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   })
 
   if (!response.ok) {
-    throw new Error(`Error API ${response.status}: ${response.statusText}`)
+    const payload = (await response.json().catch(() => null)) as
+      | { error?: string }
+      | null
+    throw new Error(payload?.error ?? `Error API ${response.status}`)
   }
 
   if (response.status === 204) {

@@ -123,7 +123,7 @@ export function AdminUsersScreen() {
       setError('Nombre y usuario son obligatorios')
       return
     }
-    if (!editingId && !form.password.trim()) {
+    if (!editingId && !(form.password ?? '').trim()) {
       setError('La contrasena es obligatoria para crear usuarios')
       return
     }
@@ -159,7 +159,7 @@ export function AdminUsersScreen() {
     setForm({
       nombre: user.nombre,
       username: user.username,
-      password: user.password,
+      password: user.password ?? '',
       role: user.role,
       permisos: user.permisos,
       activo: user.activo,
@@ -248,7 +248,7 @@ export function AdminUsersScreen() {
               Contrasena
               <input
                 type="password"
-                value={form.password}
+                value={form.password ?? ''}
                 onChange={(event) =>
                   setForm((prev) => ({ ...prev, password: event.target.value }))
                 }
