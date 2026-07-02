@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { FormEvent, useState } from 'react'
+import { type FormEvent, useState } from 'react'
 
 export default function SignupPage() {
   const router = useRouter()
@@ -13,6 +13,7 @@ export default function SignupPage() {
     event.preventDefault()
     setError('')
     setLoading(true)
+
     const form = new FormData(event.currentTarget)
     const payload = {
       businessName: String(form.get('businessName') ?? ''),
@@ -42,7 +43,7 @@ export default function SignupPage() {
   return (
     <main className="signup-page">
       <section className="signup-card card">
-        <Link href="/" className="signup-back"> Volver al inicio</Link>
+        <Link href="/" className="signup-back">Volver al inicio</Link>
         <p className="login-kicker">SalesAdmin Pro</p>
         <h1>Crea tu espacio de administracion</h1>
         <p className="muted">Registra tu empresa y entra directo al panel con permisos de administrador.</p>
@@ -69,7 +70,7 @@ export default function SignupPage() {
           </button>
         </form>
         <p className="signup-login-hint">
-          ¨Ya tienes cuenta? <Link href="/login">Inicia sesion</Link>
+          Ya tienes cuenta? <Link href="/login">Inicia sesion</Link>
         </p>
       </section>
     </main>
