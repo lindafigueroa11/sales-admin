@@ -153,7 +153,6 @@ export function DashboardScreen() {
   const [inventory, setInventory] = useState<InventoryItem[]>([])
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
-  const [warning, setWarning] = useState('')
 
   useEffect(() => {
     let mounted = true
@@ -171,18 +170,6 @@ export function DashboardScreen() {
       setInventory(inventoryResult.data)
       setProducts(productsResult.data)
 
-      const hasFailures = [
-        salesResult,
-        ordersResult,
-        inventoryResult,
-        productsResult,
-      ].some((result) => result.failed)
-
-      setWarning(
-        hasFailures
-          ? 'Algunos datos no estuvieron disponibles; se muestran indicadores parciales.'
-          : '',
-      )
       setLoading(false)
     })
 
@@ -313,7 +300,6 @@ export function DashboardScreen() {
         </p>
       </header>
       {loading && <p className="card loading-inline">Cargando indicadores...</p>}
-      {warning && <p className="warning card">{warning}</p>}
 
       {!loading && (
         <>
