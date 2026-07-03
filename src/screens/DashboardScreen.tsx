@@ -14,6 +14,16 @@ interface ChartDatum {
   suffix?: string
 }
 
+async function loadDashboardResource<T>(
+  request: () => Promise<T[]>,
+): Promise<{ data: T[]; failed: boolean }> {
+  try {
+    return { data: await request(), failed: false }
+  } catch {
+    return { data: [], failed: true }
+  }
+}
+
 function HorizontalBarChart({
   title,
   data,
@@ -143,32 +153,39 @@ export function DashboardScreen() {
   const [inventory, setInventory] = useState<InventoryItem[]>([])
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [warning, setWarning] = useState('')
 
   useEffect(() => {
     let mounted = true
+
     Promise.all([
-      salesService.listSales(),
-      ordersService.list(),
-      inventoryService.list(),
-      productsService.list(),
-    ])
-      .then(([salesData, ordersData, inventoryData, productsData]) => {
-        if (mounted) {
-          setSales(salesData)
-          setOrders(ordersData)
-          setInventory(inventoryData)
-          setProducts(productsData)
-          setError('')
-          setLoading(false)
-        }
-      })
-      .catch(() => {
-        if (mounted) {
-          setError('No se pudieron cargar los indicadores')
-          setLoading(false)
-        }
-      })
+      loadDashboardResource(salesService.listSales),
+      loadDashboardResource(ordersService.list),
+      loadDashboardResource(inventoryService.list),
+      loadDashboardResource(productsService.list),
+    ]).then(([salesResult, ordersResult, inventoryResult, productsResult]) => {
+      if (!mounted) return
+
+      setSales(salesResult.data)
+      setOrders(ordersResult.data)
+      setInventory(inventoryResult.data)
+      setProducts(productsResult.data)
+
+      const hasFailures = [
+        salesResult,
+        ordersResult,
+        inventoryResult,
+        productsResult,
+      ].some((result) => result.failed)
+
+      setWarning(
+        hasFailures
+          ? 'Algunos datos no estuvieron disponibles; se muestran indicadores parciales.'
+          : '',
+      )
+      setLoading(false)
+    })
+
     return () => {
       mounted = false
     }
@@ -296,9 +313,9 @@ export function DashboardScreen() {
         </p>
       </header>
       {loading && <p className="card loading-inline">Cargando indicadores...</p>}
-      {error && <p className="error">{error}</p>}
+      {warning && <p className="warning card">{warning}</p>}
 
-      {!loading && !error && (
+      {!loading && (
         <>
           <div className="kpi-grid">
             <article className="card kpi-card">

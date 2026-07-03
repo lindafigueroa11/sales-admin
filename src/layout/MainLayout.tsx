@@ -53,7 +53,7 @@ export function MainLayout({ children }: MainLayoutProps) {
   const [showUserMenu, setShowUserMenu] = useState(false)
   const visibleItems = protectedNavItems.filter((item) => canAccess(item.permission))
   const currentItem = getNavItemForPath(pathname)
-  const today = useMemo(formatToday, [])
+  const today = useMemo(() => formatToday(), [])
   const initials = (user?.nombre ?? user?.username ?? 'AD')
     .split(' ')
     .map((chunk) => chunk[0])
